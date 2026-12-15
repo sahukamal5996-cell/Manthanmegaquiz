@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manthan's Ultimate 40-Question Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0f0f1a;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+    .page {
+      display: none;
+      background-color: #1b1b2f;
+      padding: 20px;
+      border-radius: 15px;
+      margin-top: 15px;
+      border: 1px solid #2e2e4d;
+    }
+    #page1 {
+      display: block;
+    }
+    .badge {
+      background-color: #00d2ff;
+      color: black;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 14px;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+    .question-box {
+      background-color: #252542;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 10px;
+      text-align: left;
+    }
+    .pic-card {
+      background-color: #121224;
+      border: 2px solid #00d2ff;
+      border-radius: 10px;
+      padding: 15px;
+      margin: 10px 0;
+      text-align: center;
+      font-size: 50px;
+    }
+    .pic-caption {
+      font-size: 14px;
+      color: #a0e9ff;
+      margin-top: 5px;
+    }
+    input[type="text"] {
+      width: 90%;
+      padding: 10px;
+      margin-top: 8px;
+      border-radius: 5px;
+      border: none;
+      font-size: 16px;
+    }
+    button {
+      background-color: #00d2ff;
+      color: black;
+      font-size: 17px;
+      font-weight: bold;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      background-color: #ffaa00;
+      color: black;
+    }
+    .score-box {
+      font-size: 32px;
+      color: #00ff88;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+    #answerKeyBox {
+      display: none;
+      text-align: left;
+      background-color: #141426;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 20px;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HOME PAGE -->
+  <div id="page1" class="page">
+    <span class="badge">ULTIMATE EDITION • 400 POINTS</span>
+    <h1>🚀 Mega Knowledge & History Quiz</h1>
+    <p><b>Created by:</b> Manthan | Class 7, Udaipur</p>
+    <p>Is game mein <b>8 Levels</b> aur <b>40 Sawal</b> hain—jismein <b>Visual Round</b> aur <b>World War History</b> bhi shamil hai!</p>
+    <p>Har sahi jawab = <b>10 Points</b></p>
+    <button onclick="startGame()">▶ START CHALLENGE</button>
+  </div>
+
+  <!-- LEVEL 1: SPACE & CODING (1-5) -->
+  <div id="page2" class="page">
+    <span class="badge">Level 1 of 8</span>
+    <h2>Space & Coding Basics (1–5)</h2>
+
+    <div class="question-box">
+      <p>1. Bharat ki space agency ka naam kya hai?</p>
+      <input type="text" id="q1" placeholder="Jawab likhein...">
+    </div>
+    <div class="question-box">
+      <p>2. Hamare solar system ka sabse bada planet kaunsa hai?</p>
+      <input type="text" id="q2" placeholder="Jawab likhein...">
+    </div>
+    <div class="question-box">
+      <p>3. Red Planet kis grah ko kaha jata hai?</p>
+      <input type="text" id="q3" placeholder="Jawab likhein...">
+    </div>
+    <div class="question-box">
+      <p>4. Elon Musk ki space company ka naam kya hai?</p>
+      <input type="text" id="q4" placeholder="Jawab likhein...">
+    </div>
+    <div class="question-box">
+      <p>5. Website banane ke liye sabse basic language kaunsi hai?</p>
+      <input type="text" id="q5" placeholder="Jawab likhein...">
+    </div>
+
+    <button onclick="openPage('page3')">Next: Level 2 ➡</button>
+  </div>
+
+  <!-- LEVEL 2: TRICKY SCIENCE (6-10) -->
+  <div id="page3" class="page">
+    <span class="badge">Level 2 of 8</span>
+    <h2>Tricky Science & Physics (6–10)</h2>
+
+    <div class="question-box">
+      <p>6. Suraj (Sun) ke sabse nazdeek kaunsa planet hai?</p>
+      <input type="text" id="q6" placeholder="Jawab likhein...">
+    </div>
+    <div class="question-box">
+      <p>7. H2O kiska chemical formula hai?</p>
+      <input type="text" id="q7" placeholder="Jawab likhein...">
+    </div>
+    <div class="question-box">
+      <p>8. Insani sharir (Human body) ki sabse badi haddi (bone) kaunsi hai?</p>
+      <input type="text" id="q8" placeholder="Hint: Thigh bone...">
+    </div>
+    <div class="question-box">
+      <p>9. Gravity (Gurutvakarshan) ki khoj kis scientist ne ki thi?</p>
+      <input type="text" id="q9" placeholder="Jawab likhein...">
+    </div>
+    <div class="question-box">
+      <p>10. Paudhe (Plants) kaunsi gas chhodte hain jo hum saans mein lete hain?</p>
+      <input type="text" id="q10" placeholder="Jawab likhein...">
+    </div>
+
+    <button onclick="openPage('page4')">Next: Level 3 ➡</button>
+  </div>
+  <!-- LEVEL 3: MATHS & LOGIC (11-15) -->
+  <div id="page4" class="page">
+    <span class="badge">Level 3 of 8</span>
+    <h2>Maths & Logic Puzzles (11–15)</h2>
+
+    <div class="question-box">
+      <p>11. 15 × 6 kitna hota hai? (Number likhein)</p>
+      <input type="text" id="q11" placeholder="Number likhein...">
+    </div>
+    <div class="question-box">
+      <p>12. Ek triangle ke teeno angles ka total kitna degree hota hai?</p>
+      <input type="text" id="q12" placeholder="Number likhein...">
+    </div>
+    <div class="question-box">
+      <p>13. Sabse chhota Prime Number kaunsa hai?</p>
+      <input type="text" id="q13" placeholder="Number likhein...">
+    </div>
+    <div class="question-box">
+      <p>14. 1 ghante mein kitne seconds hote hain?</p>
+      <input type="text" id="q14" placeholder="Number likhein...">
+    </div>
+    <div class="question-box">
+      <p>15. Agar 2, 4, 8, 16, toh agla number kya hoga?</p>
+      <input type="text" id="q15" placeholder="Number likhein...">
+    </div>
+
+    <button onclick="openPage('page5')">Next: Level 4 ➡</button>
+  </div>
+
+  <!-- LEVEL 4: COMPUTER & AI (16-20) -->
+  <div id="page5" class="page">
+    <span class="badge">Level 4 of 8</span>
+    <h2>Computer, Coding & AI (16–20)</h2>
+
+    <div class="question-box">
+      <p>16. Computer ka "Brain" kise kaha jata hai? (3 letters)</p>
+      <input type="text" id="q16" placeholder="Jawab likhein...">
+    </div>
+    <div class="question-box">
+      <p>17. Website ko rang aur design dene wali language kaunsi hai? (3 letters)</p>
+      <input type="text" id="q17" placeholder="Jawab likhein...">
+    </div>
+    <div class="question-box">
+      <p>18. Google ke CEO kaun hain? (Pura naam likhein)</p>
+      <input type="text" id="q18" placeholder="Jawab likhein...">
+    </div>
+    <div class="question-box">
+      <p>19. Snake ke naam par rakhi gayi mashhoor coding language kaunsi hai?</p>
+      <input type="text" id="q19" placeholder="Jawab likhein...">
+    </div>
+    <div class="question-box">
+      <p>20. AI ka full form kya hai? (Artificial ...)</p>
+      <input type="text" id="q20" placeholder="Pura likhein...">
+    </div>
+
+    <button onclick="openPage('page6')">Next: Level 5 ➡</button>
+  </div>
+
+  <!-- LEVEL 5: INDIA & WORLD GK (21-25) -->
+  <div id="page6" class="page">
+    <span class="badge">Level 5 of 8</span>
+    <h2>India & World Records (21–25)</h2>
+
+    <div class="question-box">
+      <p>21. Duniya ka sabse uncha pahad (mountain) kaunsa hai?</p>
+      <input type="text" id="q21" placeholder="Jawab likhein...">
+    </div>
+    <div class="question-box">
+      <p>22. Bharat ki rajdhani (Capital) kya hai?</p>
+      <input type="text" id="q22" placeholder="Jawab likhein...">
+    </div>
+    <div class="question-box">
+      <p>23. Rajasthan ke kis shehar ko "City of Lakes" kehte hain?</p>
+      <input type="text" id="q23" placeholder="Jawab likhein...">
+    </div>
+    <div class="question-box">
+      <p>24. Duniya ki sabse lambi nadi (river) kaunsi hai?</p>
+      <input type="text" id="q24" placeholder="Jawab likhein...">
+    </div>
+    <div class="question-box">
+      <p>25. Bharat ka rashtriya pashu (National Animal) kaunsa hai?</p>
+      <input type="text" id="q25" placeholder="Jawab likhein...">
+    </div>
+
+    <button onclick="openPage('page7')">Next: Level 6 ➡</button>
+  </div>
+
+  <!-- LEVEL 6: SPACE MISSIONS (26-30) -->
+  <div id="page7" class="page">
+    <span class="badge">Level 6 of 8</span>
+    <h2>Space Missions & Astronomy (26–30)</h2>
+
+    <div class="question-box">
+      <p>26. Chaand par kadam rakhne wale pehle insaan kaun the?</p>
+      <input type="text" id="q26" placeholder="Pura naam likhein...">
+    </div>
+    <div class="question-box">
+      <p>27. Bharat ke pehle Moon mission ka naam kya tha? (Chandrayaan ...)</p>
+      <input type="text" id="q27" placeholder="Jawab likhein...">
+    </div>
+    <div class="question-box">
+      <p>28. Hamari galaxy ka naam kya hai?</p>
+      <input type="text" id="q28" placeholder="Jawab likhein...">
+    </div>
+    <div class="question-box">
+      <p>29. America ki sarkari space agency ka naam kya hai? (4 letters)</p>
+      <input type="text" id="q29" placeholder="Jawab likhein...">
+    </div>
+    <div class="question-box">
+      <p>30. Chaand ke South Pole par land karne wala pehla desh kaunsa bana?</p>
+      <input type="text" id="q30" placeholder="Desh ka naam likhein...">
+    </div>
+
+    <button onclick="openPage('page8')">Next: Visual Round 📸 ➡</button>
+  </div>
+  <!-- LEVEL 7: VISUAL ROUND (31-35) -->
+  <div id="page8" class="page">
+    <span class="badge">Level 7 of 8 • VISUAL ROUND</span>
+    <h2>Photo & Visual Round (31–35)</h2>
+
+    <div class="question-box">
+      <p>31. Is visual card ko dekhkar bataiye: 1977 mein bheja gaya NASA ka kaunsa spacecraft solar system se bahar ja chuka hai?</p>
+      <div class="pic-card">🛰️🌌<div class="pic-caption">NASA Interstellar Probe (1977)</div></div>
+      <input type="text" id="q31" placeholder="Spacecraft ka naam likhein...">
+    </div>
+
+    <div class="question-box">
+      <p>32. Sundar rings (chhallon) wale is planet ko pehchaniye:</p>
+      <div class="pic-card">🪐✨<div class="pic-caption">Solar System's Ringed Giant</div></div>
+      <input type="text" id="q32" placeholder="Planet ka naam likhein...">
+    </div>
+
+    <div class="question-box">
+      <p>33. E=mc² formula dene wale is mahan scientist ka naam kya hai?</p>
+      <div class="pic-card">👨‍🔬🧠<div class="pic-caption">Formula: E = mc²</div></div>
+      <input type="text" id="q33" placeholder="Scientist ka naam likhein...">
+    </div>
+
+    <div class="question-box">
+      <p>34. Agra mein sthit duniya ke is ajoobe (wonder) ko pehchaniye:</p>
+      <div class="pic-card">🕌🤍<div class="pic-caption">Agra, India (7 Wonders)</div></div>
+      <input type="text" id="q34" placeholder="Imarat ka naam likhein...">
+    </div>
+
+    <div class="question-box">
+      <p>35. Is emoji ke desh ka naam bataiye jo Rising Sun (Ugte Suraj ka Desh) kehlata hai:</p>
+      <div class="pic-card">🇯🇵🗻<div class="pic-caption">Land of the Rising Sun</div></div>
+      <input type="text" id="q35" placeholder="Desh ka naam likhein...">
+    </div>
+
+    <button onclick="openPage('page9')">Final Level: World War History ⚔ ➡</button>
+  </div>
+
+  <!-- LEVEL 8: WORLD HISTORY & WORLD WARS (36-40) -->
+  <div id="page9" class="page">
+    <span class="badge">Level 8 of 8 • FINAL BOSS</span>
+    <h2>World History & World Wars (36–40)</h2>
+
+    <div class="question-box">
+      <p>36. World War 1 (Pratham Vishwa Yuddh) kis saal shuru hua tha?</p>
+      <input type="text" id="q36" placeholder="Year likhein...">
+    </div>
+    <div class="question-box">
+      <p>37. World War 1 kis saal khatam hua tha?</p>
+      <input type="text" id="q37" placeholder="Year likhein...">
+    </div>
+    <div class="question-box">
+      <p>38. World War 2 (Dwitiya Vishwa Yuddh) kis saal shuru hua tha?</p>
+      <input type="text" id="q38" placeholder="Year likhein...">
+    </div>
+    <div class="question-box">
+      <p>39. Japan ke Hiroshima shehar par pehla nuclear bomb kis saal giraya gaya tha?</p>
+      <input type="text" id="q39" placeholder="Year likhein...">
+    </div>
+    <div class="question-box">
+      <p>40. Bharat ko Angrezon se Azaadi (Independence) kis saal mili thi?</p>
+      <input type="text" id="q40" placeholder="Year likhein...">
+    </div>
+
+    <button onclick="checkScore()">🏆 FINAL SUBMIT & SEE SCORE</button>
+  </div>
+
+  <!-- RESULT PAGE -->
+  <div id="page10" class="page">
+    <h1>🎉 Mega Quiz Complete!</h1>
+    <p><b>Player Score:</b></p>
+    <div class="score-box" id="finalScore">0 / 400</div>
+    <p id="feedbackMessage"></p>
+    <button class="btn-secondary" onclick="toggleAnswers()">📖 Check All 40 Answers (Answer Key)</button><br>
+    <button onclick="startGame()">🔄 Phir Se Khelein</button>
+
+    <div id="answerKeyBox">
+      <h3>✅ Sabhi 40 Sawalon Ke Sahi Jawab:</h3>
+      <p>
+        1. ISRO | 2. Jupiter | 3. Mars | 4. SpaceX | 5. HTML<br>
+        6. Mercury | 7. Water | 8. Femur | 9. Isaac Newton | 10. Oxygen<br>
+        11. 90 | 12. 180 | 13. 2 | 14. 3600 | 15. 32<br>
+        16. CPU | 17. CSS | 18. Sundar Pichai | 19. Python | 20. Artificial Intelligence<br>
+        21. Mount Everest | 22. New Delhi | 23. Udaipur | 24. Nile | 25. Tiger<br>
+        26. Neil Armstrong | 27. Chandrayaan 1 | 28. Milky Way | 29. NASA | 30. India<br>
+        31. Voyager | 32. Saturn | 33. Albert Einstein | 34. Taj Mahal | 35. Japan<br>
+        36. 1914 | 37. 1918 | 38. 1939 | 39. 1945 | 40. 1947
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function openPage(pageId) {
+      for (let i = 1; i <= 10; i++) {
+        document.getElementById('page' + i).style.display = 'none';
+      }
+      document.getElementById(pageId).style.display = 'block';
+      window.scrollTo(0, 0);
+    }
+
+    function startGame() {
+      for (let i = 1; i <= 40; i++) {
+        document.getElementById('q' + i).value = "";
+      }
+      document.getElementById('answerKeyBox').style.display = 'none';
+      openPage('page2');
+    }
+
+    function toggleAnswers() {
+      let box = document.getElementById('answerKeyBox');
+      if (box.style.display === 'none' || box.style.display === '') {
+        box.style.display = 'block';
+      } else {
+        box.style.display = 'none';
+      }
+    }
+
+    function checkScore() {
+      let score = 0;
+
+      const answers = [
+        ["isro"],
+        ["jupiter"],
+        ["mars"],
+        ["spacex"],
+        ["html"],
+        ["mercury"],
+        ["water", "paani", "pani"],
+        ["femur"],
+        ["newton", "isaac newton", "sir isaac newton"],
+        ["oxygen", "o2"],
+        ["90"],
+        ["180"],
+        ["2"],
+        ["3600"],
+        ["32"],
+        ["cpu"],
+        ["css"],
+        ["sundar pichai"],
+        ["python"],
+        ["artificial intelligence"],
+        ["everest", "mount everest"],
+        ["new delhi", "delhi"],
+        ["udaipur"],
+        ["nile", "nile river"],
+        ["tiger", "bengal tiger"],
+        ["neil armstrong"],
+        ["chandrayaan 1", "chandrayaan-1", "1"],
+        ["milky way", "milkyway"],
+        ["nasa"],
+        ["india", "bharat"],
+        ["voyager", "voyager 1", "voyager 2"],
+        ["saturn"],
+        ["einstein", "albert einstein"],
+        ["taj mahal", "tajmahal"],
+        ["japan"],
+        ["1914"],
+        ["1918"],
+        ["1939"],
+        ["1945"],
+        ["1947"]
+      ];
+
+      for (let i = 1; i <= 40; i++) {
+        let userAns = document.getElementById('q' + i).value.trim().toLowerCase();
+        if (answers[i - 1].includes(userAns)) {
+          score += 10;
+        }
+      }
+
+      document.getElementById('finalScore').innerText = score + " / 400 Points";
+
+      if (score >= 350) {
+        document.getElementById('feedbackMessage').innerText = "LEGENDARY! Aap ek Ultimate Genius hain! 🏆🚀";
+      } else if (score >= 250) {
+        document.getElementById('feedbackMessage').innerText = "Zabardast! Aapki knowledge bahut tez hai! 🌟";
+      } else if (score >= 150) {
+        document.getElementById('feedbackMessage').innerText = "Bahut badhiya! Neeche Answer Key check karke aur seekhein.";
+      } else {
+        document.getElementById('feedbackMessage').innerText = "Achchhi koshish! Answer Key dekhein aur phir se try karein!";
+      }
+
+      openPage('page10');
+    }
+  </script>
+
+</body>
+</html>
