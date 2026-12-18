@@ -1,22 +1,182 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Manthan's Ultimate 40-Question Quiz</title>
+  <title>Manthan's Ultimate 40-Question Mega Quiz</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
     body {
-      font-family: Arial, sans-serif;
+      font-family: 'Segoe UI', Arial, sans-serif;
       background-color: #0f0f1a;
       color: white;
       text-align: center;
-      padding: 15px;
+      padding: 12px;
+      margin: 0;
     }
+    /* TOP MENU BAR */
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #16162a;
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: 1px solid #2e2e4d;
+      max-width: 750px;
+      margin: 0 auto 12px auto;
+      gap: 8px;
+    }
+    .nav-brand {
+      font-weight: bold;
+      font-size: 16px;
+      color: #00d2ff;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .nav-btn {
+      background-color: #252542;
+      color: white;
+      font-size: 13px;
+      padding: 7px 11px;
+      margin: 0;
+      border-radius: 6px;
+      border: 1px solid #3a3a66;
+      cursor: pointer;
+    }
+    .nav-btn:hover {
+      background-color: #00d2ff;
+      color: black;
+    }
+    .login-btn {
+      background-color: #ffffff;
+      color: #111;
+      font-weight: bold;
+    }
+    /* TIMER BAR */
+    .timer-bar {
+      display: none;
+      max-width: 750px;
+      margin: 0 auto 10px auto;
+      background-color: #1f1f38;
+      padding: 8px 15px;
+      border-radius: 10px;
+      border: 1px solid #00d2ff;
+      font-weight: bold;
+      color: #00ff88;
+      justify-content: space-between;
+      align-items: center;
+    }
+    /* HANGING NAIL NOTES WIDGET */
+    .hanging-note-wrapper {
+      position: fixed;
+      right: 12px;
+      top: 75px;
+      z-index: 999;
+      cursor: pointer;
+      user-select: none;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+    .hanging-note-wrapper:hover {
+      transform: scale(1.06) rotate(-2deg);
+    }
+    .nail-head {
+      width: 14px;
+      height: 14px;
+      background: radial-gradient(circle at 35% 35%, #e0e0e0, #666);
+      border-radius: 50%;
+      margin: 0 auto;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.8);
+      position: relative;
+      z-index: 2;
+    }
+    .thread-lines {
+      width: 44px;
+      height: 16px;
+      margin: -4px auto 0 auto;
+      border-left: 2px solid #cbd5e1;
+      border-right: 2px solid #cbd5e1;
+      transform: perspective(20px) rotateX(25deg);
+    }
+    .hanging-paper {
+      background: linear-gradient(135deg, #fff3b0, #ffe066);
+      color: #1a1a1a;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 13px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.6);
+      border-top: 4px solid #d97706;
+      transform: rotate(3deg);
+      line-height: 1.2;
+    }
+    .hanging-paper span {
+      display: block;
+      font-size: 10px;
+      color: #78350f;
+      margin-top: 2px;
+    }
+    /* NOTES MODAL POPUP */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: rgba(0,0,0,0.8);
+      z-index: 1000;
+      padding: 15px;
+      overflow-y: auto;
+    }
+    .modal-paper {
+      background-color: #fef9c3;
+      color: #1e293b;
+      max-width: 600px;
+      margin: 30px auto;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: left;
+      border-top: 10px solid #b45309;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+      position: relative;
+    }
+    .modal-paper h2 {
+      margin-top: 0;
+      color: #92400e;
+      border-bottom: 2px dashed #d97706;
+      padding-bottom: 8px;
+    }
+    .note-section {
+      background-color: #fef08a;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      border-left: 4px solid #b45309;
+    }
+    .note-section h3 {
+      margin: 0 0 6px 0;
+      color: #78350f;
+      font-size: 16px;
+    }
+    .note-section p, .note-section li {
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 4px 0;
+    }
+    /* MAIN CONTAINER */
     .page {
       display: none;
       background-color: #1b1b2f;
       padding: 20px;
       border-radius: 15px;
-      margin-top: 15px;
+      margin: 10px auto;
+      max-width: 750px;
       border: 1px solid #2e2e4d;
     }
     #page1 {
@@ -28,9 +188,18 @@
       padding: 5px 12px;
       border-radius: 20px;
       font-weight: bold;
-      font-size: 14px;
+      font-size: 13px;
       display: inline-block;
       margin-bottom: 10px;
+    }
+    .fact-box {
+      background-color: #121224;
+      border: 1px dashed #00ff88;
+      border-radius: 10px;
+      padding: 12px;
+      margin: 15px 0;
+      font-size: 14px;
+      color: #c7f9cc;
     }
     .question-box {
       background-color: #252542;
@@ -54,33 +223,96 @@
       margin-top: 5px;
     }
     input[type="text"] {
-      width: 90%;
-      padding: 10px;
+      width: 100%;
+      padding: 11px;
       margin-top: 8px;
-      border-radius: 5px;
-      border: none;
+      border-radius: 6px;
+      border: 1px solid #3f3f6e;
+      background-color: #121224;
+      color: white;
       font-size: 16px;
     }
     button {
       background-color: #00d2ff;
       color: black;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: bold;
-      padding: 12px 25px;
+      padding: 12px 22px;
       border: none;
       border-radius: 8px;
-      margin-top: 15px;
+      margin-top: 12px;
       cursor: pointer;
     }
     .btn-secondary {
       background-color: #ffaa00;
       color: black;
     }
+    .btn-whatsapp {
+      background-color: #25D366;
+      color: white;
+    }
+    .btn-cert {
+      background-color: #a855f7;
+      color: white;
+    }
+    /* CERTIFICATE CARD */
+    .certificate-card {
+      background: linear-gradient(135deg, #16162a, #242447);
+      border: 3px solid #ffd700;
+      border-radius: 14px;
+      padding: 20px;
+      margin: 18px auto;
+      max-width: 550px;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.25);
+    }
+    .cert-header {
+      color: #ffd700;
+      font-size: 14px;
+      letter-spacing: 2px;
+      font-weight: bold;
+    }
+    .cert-name {
+      font-size: 26px;
+      font-weight: bold;
+      color: #ffffff;
+      margin: 8px 0;
+      text-decoration: underline;
+      text-decoration-color: #00d2ff;
+    }
+    .cert-rank {
+      display: inline-block;
+      background-color: #ffd700;
+      color: #000;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 15px;
+      margin: 8px 0;
+    }
     .score-box {
-      font-size: 32px;
+      font-size: 30px;
       color: #00ff88;
       font-weight: bold;
-      margin: 15px 0;
+      margin: 10px 0;
+    }
+    /* LEADERBOARD TABLE */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      background-color: #141426;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #2e2e4d;
+      text-align: center;
+      font-size: 14px;
+    }
+    th {
+      background-color: #00d2ff;
+      color: black;
     }
     #answerKeyBox {
       display: none;
@@ -96,14 +328,87 @@
 </head>
 <body>
 
+  <!-- TOP MENU BAR -->
+  <div class="navbar">
+    <div class="nav-brand">🚀 Manthan Mega Quiz</div>
+    <div class="nav-links">
+      <button class="nav-btn" onclick="playClick(); openPage('page1')">🏠 Home</button>
+      <button class="nav-btn" onclick="playClick(); showLeaderboard()">🏆 Leaderboard</button>
+      <button class="nav-btn" onclick="playClick(); openPage('pageAbout')">ℹ️ About</button>
+      <button class="nav-btn" id="soundToggleBtn" onclick="toggleSound()">🔊 Sound: ON</button>
+      <button class="nav-btn login-btn" id="authBtn" onclick="playClick(); handleAuth()">🔑 Google Login</button>
+    </div>
+  </div>
+
+  <!-- LIVE TIMER BAR -->
+  <div class="timer-bar" id="timerBar">
+    <span>⏱️ Time: <span id="timerDisplay">00:00</span></span>
+    <span id="userStatusText">Guest Player</span>
+  </div>
+
+  <!-- HANGING NAIL NOTES WIDGET -->
+  <div class="hanging-note-wrapper" onclick="playClick(); openNotes()" title="World War II Study Notes">
+    <div class="nail-head"></div>
+    <div class="thread-lines"></div>
+    <div class="hanging-paper">
+      📌 Notes
+      <span>WW2 & History</span>
+    </div>
+  </div>
+
+  <!-- NOTES MODAL POPUP -->
+  <div class="modal-overlay" id="notesModal">
+    <div class="modal-paper">
+      <h2>📌 Study Notes: World War II & Important Meetings</h2>
+      <p style="font-size:13px; color:#475569;">Quiz khelne se pehle ya baad mein World War II (1939–1945) ke yeh khaas facts aur meetings zaroor padhein:</p>
+
+      <div class="note-section">
+        <h3>🤝 1. Tehran Conference (Nov–Dec 1943)</h3>
+        <p>• <b>Kahan hui:</b> Tehran, Iran mein.</p>
+        <p>• <b>Kaun shamil hua:</b> "Big Three" — Franklin D. Roosevelt (USA), Winston Churchill (UK), aur Joseph Stalin (Soviet Union).</p>
+        <p>• <b>Khaas Faisla:</b> Germany ke khilaf France mein naya morcha (D-Day Invasion) kholne ki planning ki gayi.</p>
+      </div>
+
+      <div class="note-section">
+        <h3>🌍 2. Yalta Conference (February 1945)</h3>
+        <p>• <b>Kahan hui:</b> Yalta, Crimea mein.</p>
+        <p>• <b>Khaas Faisla:</b> World War 2 khatam hone ke baad Germany ko 4 hisson mein baantne aur duniya mein shanti ke liye <b>United Nations (UN)</b> banane par sahmati bani.</p>
+      </div>
+
+      <div class="note-section">
+        <h3>🕊️ 3. Potsdam Conference (July–August 1945)</h3>
+        <p>• <b>Kahan hui:</b> Potsdam, Germany mein (Harry S. Truman, Churchill/Attlee, aur Stalin ke beech).</p>
+        <p>• <b>Khaas Faisla:</b> Japan ko bina shart surrender karne ki chetavani di gayi aur Europe ke naye borders tay kiye gaye.</p>
+      </div>
+
+      <div class="note-section">
+        <h3>⚡ Quick WW2 Facts (Quiz Helper)</h3>
+        <p>• <b>Shuruat:</b> 1 September 1939 (Germany ka Poland par hamla).</p>
+        <p>• <b>Hiroshima & Nagasaki:</b> August 1945 mein Japan par nuclear bomb giraye gaye.</p>
+        <p>• <b>Ant (End):</b> 2 September 1945 ko Japan ke surrender ke saath yuddh khatam hua.</p>
+      </div>
+
+      <button onclick="playClick(); closeNotes()" style="width:100%; background-color:#b45309; color:white;">✖ Close Notes</button>
+    </div>
+  </div>
+
   <!-- HOME PAGE -->
   <div id="page1" class="page">
     <span class="badge">ULTIMATE EDITION • 400 POINTS</span>
     <h1>🚀 Mega Knowledge & History Quiz</h1>
-    <p><b>Created by:</b> Manthan | Class 7, Udaipur</p>
+    <p><b>Created by:</b> Manthan | Young Developer</p>
     <p>Is game mein <b>8 Levels</b> aur <b>40 Sawal</b> hain—jismein <b>Visual Round</b> aur <b>World War History</b> bhi shamil hai!</p>
     <p>Har sahi jawab = <b>10 Points</b></p>
-    <button onclick="startGame()">▶ START CHALLENGE</button>
+
+    <div class="fact-box" id="dailyFactBox">
+      💡 <b>Did You Know?</b> Loading amazing fact...
+    </div>
+
+    <div style="max-width:350px; margin:10px auto;">
+      <input type="text" id="playerNameInput" placeholder="Apna naam likhein (Certificate & Leaderboard ke liye)...">
+    </div>
+
+    <button onclick="playClick(); startGame()">▶ START CHALLENGE</button>
   </div>
 
   <!-- LEVEL 1: SPACE & CODING (1-5) -->
@@ -132,7 +437,7 @@
       <input type="text" id="q5" placeholder="Jawab likhein...">
     </div>
 
-    <button onclick="openPage('page3')">Next: Level 2 ➡</button>
+    <button onclick="playClick(); openPage('page3')">Next: Level 2 ➡</button>
   </div>
 
   <!-- LEVEL 2: TRICKY SCIENCE (6-10) -->
@@ -161,8 +466,9 @@
       <input type="text" id="q10" placeholder="Jawab likhein...">
     </div>
 
-    <button onclick="openPage('page4')">Next: Level 3 ➡</button>
+    <button onclick="playClick(); openPage('page4')">Next: Level 3 ➡</button>
   </div>
+
   <!-- LEVEL 3: MATHS & LOGIC (11-15) -->
   <div id="page4" class="page">
     <span class="badge">Level 3 of 8</span>
@@ -189,7 +495,7 @@
       <input type="text" id="q15" placeholder="Number likhein...">
     </div>
 
-    <button onclick="openPage('page5')">Next: Level 4 ➡</button>
+    <button onclick="playClick(); openPage('page5')">Next: Level 4 ➡</button>
   </div>
 
   <!-- LEVEL 4: COMPUTER & AI (16-20) -->
@@ -218,7 +524,7 @@
       <input type="text" id="q20" placeholder="Pura likhein...">
     </div>
 
-    <button onclick="openPage('page6')">Next: Level 5 ➡</button>
+    <button onclick="playClick(); openPage('page6')">Next: Level 5 ➡</button>
   </div>
 
   <!-- LEVEL 5: INDIA & WORLD GK (21-25) -->
@@ -247,7 +553,7 @@
       <input type="text" id="q25" placeholder="Jawab likhein...">
     </div>
 
-    <button onclick="openPage('page7')">Next: Level 6 ➡</button>
+    <button onclick="playClick(); openPage('page7')">Next: Level 6 ➡</button>
   </div>
 
   <!-- LEVEL 6: SPACE MISSIONS (26-30) -->
@@ -276,8 +582,9 @@
       <input type="text" id="q30" placeholder="Desh ka naam likhein...">
     </div>
 
-    <button onclick="openPage('page8')">Next: Visual Round 📸 ➡</button>
+    <button onclick="playClick(); openPage('page8')">Next: Visual Round 📸 ➡</button>
   </div>
+
   <!-- LEVEL 7: VISUAL ROUND (31-35) -->
   <div id="page8" class="page">
     <span class="badge">Level 7 of 8 • VISUAL ROUND</span>
@@ -313,7 +620,7 @@
       <input type="text" id="q35" placeholder="Desh ka naam likhein...">
     </div>
 
-    <button onclick="openPage('page9')">Final Level: World War History ⚔ ➡</button>
+    <button onclick="playClick(); openPage('page9')">Final Level: World War History ⚔ ➡</button>
   </div>
 
   <!-- LEVEL 8: WORLD HISTORY & WORLD WARS (36-40) -->
@@ -345,14 +652,27 @@
     <button onclick="checkScore()">🏆 FINAL SUBMIT & SEE SCORE</button>
   </div>
 
-  <!-- RESULT PAGE -->
+  <!-- RESULT PAGE WITH CERTIFICATE -->
   <div id="page10" class="page">
     <h1>🎉 Mega Quiz Complete!</h1>
-    <p><b>Player Score:</b></p>
-    <div class="score-box" id="finalScore">0 / 400</div>
+
+    <div class="certificate-card" id="certificateBox">
+      <div class="cert-header">🏅 CERTIFICATE OF ACHIEVEMENT 🏅</div>
+      <p style="font-size:13px; color:#cbd5e1; margin:5px 0;">This is proudly awarded to</p>
+      <div class="cert-name" id="certPlayerName">Champion Player</div>
+      <div class="cert-rank" id="certRankBadge">⚡ Rising Explorer</div>
+      <div class="score-box" id="finalScore">0 / 400</div>
+      <p style="font-size:13px; color:#a0e9ff; margin:4px 0;" id="timeTakenText">Time Taken: 00:00</p>
+      <p style="font-size:11px; color:#94a3b8; margin-top:10px;">Manthan's Ultimate 40-Question Mega Quiz • manthanmegaquiz.netlify.app</p>
+    </div>
+
     <p id="feedbackMessage"></p>
-    <button class="btn-secondary" onclick="toggleAnswers()">📖 Check All 40 Answers (Answer Key)</button><br>
-    <button onclick="startGame()">🔄 Phir Se Khelein</button>
+
+    <button class="btn-whatsapp" onclick="playClick(); shareWhatsApp()">📲 Challenge Friends on WhatsApp</button><br>
+    <button class="btn-cert" onclick="playClick(); downloadCertificate()">📥 Download Certificate Image</button>
+    <button class="btn-secondary" onclick="playClick(); toggleAnswers()">📖 Check All 40 Answers</button><br>
+    <button onclick="playClick(); showLeaderboard()">🏆 View Global Leaderboard</button>
+    <button onclick="playClick(); startGame()">🔄 Phir Se Khelein</button>
 
     <div id="answerKeyBox">
       <h3>✅ Sabhi 40 Sawalon Ke Sahi Jawab:</h3>
@@ -369,13 +689,214 @@
     </div>
   </div>
 
-  <script>
-    function openPage(pageId) {
-      for (let i = 1; i <= 10; i++) {
-        document.getElementById('page' + i).style.display = 'none';
+  <!-- LEADERBOARD PAGE -->
+  <div id="pageLeaderboard" class="page">
+    <span class="badge">LIVE GLOBAL RANKINGS</span>
+    <h1>🏆 Top 10 Quiz Champions</h1>
+    <p style="font-size:14px; color:#cbd5e1;">Apna score save karne ke liye Google Login karein ya naam daal kar quiz khelein!</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Player Name</th>
+          <th>Score</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody id="leaderboardBody">
+        <tr><td colspan="4">Loading live scores...</td></tr>
+      </tbody>
+    </table>
+    <button onclick="playClick(); openPage('page1')">⬅ Back to Home</button>
+  </div>
+
+  <!-- ABOUT & PRIVACY PAGE -->
+  <div id="pageAbout" class="page" style="text-align:left;">
+    <h1 style="text-align:center;">ℹ️ About & Privacy Policy</h1>
+    <div class="question-box">
+      <h3>About Manthan Mega Quiz</h3>
+      <p>Manthan Mega Quiz ek free educational platform hai jise students aur curious learners ke liye banaya gaya hai. Yahan Space, Science, Maths, Coding, aur World History se jude interactive quizzes aur study notes milte hain.</p>
+    </div>
+    <div class="question-box">
+      <h3>Privacy Policy & Terms</h3>
+      <p>• Hum users ki privacy ka poora samman karte hain. Google Sign-In ka istemal sirf aapka naam aur score Global Leaderboard par dikhane ke liye kiya jata hai.</p>
+      <p>• Aapka koi bhi personal password ya private data store nahi kiya jata.</p>
+      <p>• Contact & Feedback: <b>manthansahu120@gmail.com</b></p>
+    </div>
+    <div style="text-align:center;">
+      <button onclick="playClick(); openPage('page1')">⬅ Back to Home</button>
+    </div>
+  </div>
+
+  <!-- FIREBASE & APP LOGIC -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB1U7oCHKW5ynbCXJC0Ga7b4I_15tYwN44",
+      authDomain: "manthan-mega-quiz.firebaseapp.com",
+      projectId: "manthan-mega-quiz",
+      storageBucket: "manthan-mega-quiz.firebasestorage.app",
+      messagingSenderId: "804531018002",
+      appId: "1:804531018002:web:05f9083e4272b5312bbbcb"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    let currentUser = null;
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      const authBtn = document.getElementById('authBtn');
+      const statusText = document.getElementById('userStatusText');
+      const nameInput = document.getElementById('playerNameInput');
+      if (user) {
+        authBtn.innerText = "🚪 Logout (" + user.displayName.split(" ")[0] + ")";
+        statusText.innerText = "👤 " + user.displayName;
+        if (!nameInput.value) nameInput.value = user.displayName;
+      } else {
+        authBtn.innerText = "🔑 Google Login";
+        statusText.innerText = "Guest Player";
       }
+    });
+
+    window.handleAuth = async function() {
+      try {
+        if (currentUser) {
+          await signOut(auth);
+          alert("Logged out successfully!");
+        } else {
+          await signInWithPopup(auth, provider);
+        }
+      } catch (error) {
+        alert("Login Error: " + error.message);
+      }
+    };
+
+    window.saveScoreToFirebase = async function(playerName, score, timeStr) {
+      try {
+        await addDoc(collection(db, "leaderboard"), {
+          name: playerName,
+          score: score,
+          time: timeStr,
+          createdAt: serverTimestamp()
+        });
+      } catch (e) {
+        console.error("Error saving score:", e);
+      }
+    };
+
+    window.loadLeaderboardFromFirebase = async function() {
+      const tbody = document.getElementById('leaderboardBody');
+      tbody.innerHTML = '<tr><td colspan="4">Loading live scores...</td></tr>';
+      try {
+        const q = query(collection(db, "leaderboard"), orderBy("score", "desc"), limit(10));
+        const querySnapshot = await getDocs(q);
+        let rows = "";
+        let rank = 1;
+        querySnapshot.forEach((doc) => {
+          const d = doc.data();
+          const medal = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : "#" + rank;
+          rows += `<tr><td>${medal}</td><td>${d.name}</td><td><b>${d.score}/400</b></td><td>${d.time || "-"}</td></tr>`;
+          rank++;
+        });
+        tbody.innerHTML = rows || '<tr><td colspan="4">Abhi tak koi score nahi hai. Pehle champion banein!</td></tr>';
+      } catch (e) {
+        tbody.innerHTML = '<tr><td colspan="4">Leaderboard load nahi ho paya. Internet check karein.</td></tr>';
+      }
+    };
+  </script>
+
+  <script>
+    // SOUND EFFECTS ENGINE (Web Audio API - No external files needed)
+    let soundEnabled = true;
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundToggleBtn').innerText = soundEnabled ? "🔊 Sound: ON" : "🔇 Sound: OFF";
+    }
+
+    function playClick() {
+      if (!soundEnabled) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.08);
+    }
+
+    function playVictorySound() {
+      if (!soundEnabled) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const notes = [523.25, 659.25, 783.99, 1046.50];
+      notes.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.12);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime + idx * 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.12 + 0.3);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + idx * 0.12);
+        osc.stop(audioCtx.currentTime + idx * 0.12 + 0.3);
+      });
+    }
+
+    // DAILY FACTS
+    const facts = [
+      "Space mein astronauts ki height gravity na hone ke kaaran lagbhag 2 inch tak badh jati hai!",
+      "Voyager 1 insaanon dwara banayi gayi sabse door jaane wali cheez hai—yeh 1977 mein launch hui thi.",
+      "World War 2 ke baad United Nations (UN) ki sthapna 1945 mein duniya mein shanti banaye rakhne ke liye hui.",
+      "Python coding language ka naam kisi saanp par nahi, balki 'Monty Python' comedy show par rakha gaya tha!",
+      "Venus (Shukra) hamare solar system ka sabse garam planet hai, bhale hi Mercury Suraj ke zyada kareeb hai."
+    ];
+    document.getElementById('dailyFactBox').innerHTML = "💡 <b>Did You Know?</b> " + facts[Math.floor(Math.random() * facts.length)];
+
+    // NOTES MODAL
+    function openNotes() {
+      document.getElementById('notesModal').style.display = 'block';
+    }
+    function closeNotes() {
+      document.getElementById('notesModal').style.display = 'none';
+    }
+
+    // TIMER & NAVIGATION
+    let timerInterval = null;
+    let secondsElapsed = 0;
+    let finalTimeFormatted = "00:00";
+    let lastScore = 0;
+    let lastRank = "";
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function openPage(pageId) {
+      const allPages = ['page1','page2','page3','page4','page5','page6','page7','page8','page9','page10','pageLeaderboard','pageAbout'];
+      allPages.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+      });
       document.getElementById(pageId).style.display = 'block';
       window.scrollTo(0, 0);
+
+      const quizPages = ['page2','page3','page4','page5','page6','page7','page8','page9'];
+      document.getElementById('timerBar').style.display = quizPages.includes(pageId) ? 'flex' : 'none';
     }
 
     function startGame() {
@@ -383,62 +904,43 @@
         document.getElementById('q' + i).value = "";
       }
       document.getElementById('answerKeyBox').style.display = 'none';
+      clearInterval(timerInterval);
+      secondsElapsed = 0;
+      document.getElementById('timerDisplay').innerText = "00:00";
+      timerInterval = setInterval(() => {
+        secondsElapsed++;
+        document.getElementById('timerDisplay').innerText = formatTime(secondsElapsed);
+      }, 1000);
       openPage('page2');
+    }
+
+    function showLeaderboard() {
+      openPage('pageLeaderboard');
+      if (window.loadLeaderboardFromFirebase) {
+        window.loadLeaderboardFromFirebase();
+      }
     }
 
     function toggleAnswers() {
       let box = document.getElementById('answerKeyBox');
-      if (box.style.display === 'none' || box.style.display === '') {
-        box.style.display = 'block';
-      } else {
-        box.style.display = 'none';
-      }
+      box.style.display = (box.style.display === 'none' || box.style.display === '') ? 'block' : 'none';
     }
 
     function checkScore() {
-      let score = 0;
+      clearInterval(timerInterval);
+      finalTimeFormatted = formatTime(secondsElapsed);
+      playVictorySound();
 
+      let score = 0;
       const answers = [
-        ["isro"],
-        ["jupiter"],
-        ["mars"],
-        ["spacex"],
-        ["html"],
-        ["mercury"],
-        ["water", "paani", "pani"],
-        ["femur"],
-        ["newton", "isaac newton", "sir isaac newton"],
-        ["oxygen", "o2"],
-        ["90"],
-        ["180"],
-        ["2"],
-        ["3600"],
-        ["32"],
-        ["cpu"],
-        ["css"],
-        ["sundar pichai"],
-        ["python"],
-        ["artificial intelligence"],
-        ["everest", "mount everest"],
-        ["new delhi", "delhi"],
-        ["udaipur"],
-        ["nile", "nile river"],
-        ["tiger", "bengal tiger"],
-        ["neil armstrong"],
-        ["chandrayaan 1", "chandrayaan-1", "1"],
-        ["milky way", "milkyway"],
-        ["nasa"],
-        ["india", "bharat"],
-        ["voyager", "voyager 1", "voyager 2"],
-        ["saturn"],
-        ["einstein", "albert einstein"],
-        ["taj mahal", "tajmahal"],
-        ["japan"],
-        ["1914"],
-        ["1918"],
-        ["1939"],
-        ["1945"],
-        ["1947"]
+        ["isro"], ["jupiter"], ["mars"], ["spacex"], ["html"],
+        ["mercury"], ["water", "paani", "pani"], ["femur"], ["newton", "isaac newton", "sir isaac newton"], ["oxygen", "o2"],
+        ["90"], ["180"], ["2"], ["3600"], ["32"],
+        ["cpu"], ["css"], ["sundar pichai"], ["python"], ["artificial intelligence"],
+        ["everest", "mount everest"], ["new delhi", "delhi"], ["udaipur"], ["nile", "nile river"], ["tiger", "bengal tiger"],
+        ["neil armstrong"], ["chandrayaan 1", "chandrayaan-1", "1"], ["milky way", "milkyway"], ["nasa"], ["india", "bharat"],
+        ["voyager", "voyager 1", "voyager 2"], ["saturn"], ["einstein", "albert einstein"], ["taj mahal", "tajmahal"], ["japan"],
+        ["1914"], ["1918"], ["1939"], ["1945"], ["1947"]
       ];
 
       for (let i = 1; i <= 40; i++) {
@@ -448,22 +950,89 @@
         }
       }
 
-      document.getElementById('finalScore').innerText = score + " / 400 Points";
+      lastScore = score;
+      let pName = document.getElementById('playerNameInput').value.trim() || "Champion Player";
 
       if (score >= 350) {
+        lastRank = "🚀 Space Commander";
         document.getElementById('feedbackMessage').innerText = "LEGENDARY! Aap ek Ultimate Genius hain! 🏆🚀";
       } else if (score >= 250) {
+        lastRank = "🧠 Cyber Genius";
         document.getElementById('feedbackMessage').innerText = "Zabardast! Aapki knowledge bahut tez hai! 🌟";
       } else if (score >= 150) {
+        lastRank = "⚡ Rising Explorer";
         document.getElementById('feedbackMessage').innerText = "Bahut badhiya! Neeche Answer Key check karke aur seekhein.";
       } else {
+        lastRank = "🌱 Curious Learner";
         document.getElementById('feedbackMessage').innerText = "Achchhi koshish! Answer Key dekhein aur phir se try karein!";
       }
 
+      document.getElementById('certPlayerName').innerText = pName;
+      document.getElementById('certRankBadge').innerText = lastRank;
+      document.getElementById('finalScore').innerText = score + " / 400 Points";
+      document.getElementById('timeTakenText').innerText = "⏱️ Time Taken: " + finalTimeFormatted;
+
+      if (window.saveScoreToFirebase) {
+        window.saveScoreToFirebase(pName, score, finalTimeFormatted);
+      }
+
       openPage('page10');
+    }
+
+    function shareWhatsApp() {
+      const msg = `🏆 Maine Manthan Mega Quiz mein ${lastScore}/400 Points score kiye aur "${lastRank}" rank hasil ki! (Time: ${finalTimeFormatted}) 🚀\nKya tum mujhe hara sakte ho? Yahan khelo: https://manthanmegaquiz.netlify.app`;
+      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+    }
+
+    function downloadCertificate() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 800;
+      canvas.height = 500;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#141426';
+      ctx.fillRect(0, 0, 800, 500);
+
+      ctx.strokeStyle = '#ffd700';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(20, 20, 760, 460);
+
+      ctx.fillStyle = '#ffd700';
+      ctx.font = 'bold 28px Arial';
+      ctx.textAlign = 'center';
+      ctx.fillText('CERTIFICATE OF ACHIEVEMENT', 400, 90);
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '20px Arial';
+      ctx.fillText('This certificate is proudly awarded to', 400, 150);
+
+      const pName = document.getElementById('certPlayerName').innerText;
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 42px Arial';
+      ctx.fillText(pName, 400, 215);
+
+      ctx.fillStyle = '#00d2ff';
+      ctx.font = 'bold 26px Arial';
+      ctx.fillText(lastRank, 400, 275);
+
+      ctx.fillStyle = '#00ff88';
+      ctx.font = 'bold 36px Arial';
+      ctx.fillText(`Score: ${lastScore} / 400 Points`, 400, 340);
+
+      ctx.fillStyle = '#a0e9ff';
+      ctx.font = '18px Arial';
+      ctx.fillText(`Time Taken: ${finalTimeFormatted}`, 400, 385);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '16px Arial';
+      ctx.fillText("Manthan's Ultimate 40-Question Mega Quiz • manthanmegaquiz.netlify.app", 400, 445);
+
+      const link = document.createElement('a');
+      link.download = 'Manthan-Quiz-Certificate.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
     }
   </script>
 
 </body>
 </html>
- 
